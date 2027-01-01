@@ -49,7 +49,6 @@
   "name": "gitignore-reason",
   "packageManager": "pnpm@12.30.1",
   "prettier": "@fibber/eslint-config-taut/prettier.json",
-  "private": true,
   "repository": {
     "type": "git",
     "url": "git+https://github.com/caaat1/npm--gitignore-reason.git"
