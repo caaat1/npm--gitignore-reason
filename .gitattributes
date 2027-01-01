@@ -1,0 +1,25 @@
+* text=auto eol=lf
+
+*.js text
+*.mjs text
+*.cjs text
+*.ts text
+*.mts text
+*.cts text
+*.tsx text
+*.jsx text
+*.json text
+*.md text
+*.yml text
+*.yaml text
+*.http text
+
+*.bat text eol=crlf
+
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.exe binary

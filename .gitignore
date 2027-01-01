@@ -1,0 +1,8 @@
+# pnpm: installed packages
+node_modules/
+
+# tsc: the build
+/dist/
+
+# husky: the hook runner it generates on install
+/.husky/_/

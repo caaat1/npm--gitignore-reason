@@ -1,0 +1,13 @@
+{
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "always",
+    "source.fixAll.eslint": "always",
+    "source.fixAll.prettier": "never",
+    "source.organizeImports": "never",
+    "source.removeUnusedImports": "always"
+  },
+  "editor.formatOnSave": false,
+  "eslint.options": {
+    "flags": ["unstable_native_nodejs_ts_config"]
+  }
+}

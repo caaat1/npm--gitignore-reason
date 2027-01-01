@@ -1,0 +1,5 @@
+{
+  "$schema": "../../node_modules/codebase-growth/schema/config.json",
+  "include": ["src"],
+  "project": "gitignore-reason"
+}

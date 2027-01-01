@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          cache: pnpm
+          node-version: ${{ matrix.node }}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run validate
+      - run: pnpm run build
+      - run: npm pack --pack-destination "$RUNNER_TEMP"
+        shell: bash
+      - name: Install the package elsewhere and run the readme's example
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          mkdir consumer
+          cd consumer
+          git init --quiet
+          echo '{ "private": true }' > package.json
+          npm install --save-dev ../gitignore-reason-*.tgz
+          awk '/^```/ { if (on) exit; on = $0 == "```gitignore"; next } on' \
+            "$GITHUB_WORKSPACE/README.md" > .gitignore
+          if npx --no-install gitignore-reason > report.txt; then exit 1; fi
+          cat report.txt
+          grep 'dead      .gitignore:7  /coverage/' report.txt
+          grep 'live      .gitignore:2  node_modules/' report.txt
+          sed -i '7d' .gitignore
+          npx --no-install gitignore-reason

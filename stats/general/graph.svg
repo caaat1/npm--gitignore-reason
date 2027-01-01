@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 272" width="760" height="272" role="img">
+<title>gitignore-reason: lines over time</title>
+<style>
+  .surface { fill: #ffffff; }
+  text { fill: #666666; font: 12px system-ui, sans-serif; }
+  .title, .value { fill: #191919; font-weight: 600; }
+  .title { font-size: 14px; }
+  .grid { stroke: #e5e5e5; }
+  .line { fill: none; stroke-linejoin: round; }
+  .key, .line { stroke-linecap: round; stroke-width: 2; }
+  .all .line, .all .key { stroke: #257de0; }
+  .all .area, .all .dot { fill: #257de0; }
+  .code .line, .code .key { stroke: #f47230; }
+  .code .dot { fill: #f47230; }
+  .area { fill-opacity: 0.1; }
+  .dot { stroke: #ffffff; stroke-width: 2; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #191919; }
+    text { fill: #9c9c9c; }
+    .title, .value { fill: #efefef; }
+    .grid { stroke: #333333; }
+    .all .line, .all .key { stroke: #338ced; }
+    .all .area, .all .dot { fill: #338ced; }
+    .code .line, .code .key { stroke: #e76624; }
+    .code .dot { fill: #e76624; }
+    .dot { stroke: #191919; }
+  }
+</style>
+<rect class="surface" width="100%" height="100%" rx="6"/>
+<text class="title" x="16" y="26">gitignore-reason: lines over time</text>
+<text x="16" y="44">1 snapshot</text>
+<path class="grid" d="M56 236H584"/>
+<text x="48" y="240" text-anchor="end">0</text>
+<path class="grid" d="M56 178.7H584"/>
+<text x="48" y="182.7" text-anchor="end">500</text>
+<path class="grid" d="M56 121.3H584"/>
+<text x="48" y="125.3" text-anchor="end">1,000</text>
+<path class="grid" d="M56 64H584"/>
+<text x="48" y="68" text-anchor="end">1,500</text>
+<text x="584" y="256" text-anchor="middle">2027-01-01</text>
+<g class="all">
+<path class="area" d="M584 116.4L584 236L584 236Z"/>
+<path class="line" d="M584 116.4"/>
+<circle class="dot" cx="584" cy="116.4" r="5"/>
+<path class="key" d="M598 116.4H610"/>
+<text x="616" y="120.4"><tspan class="value">1,043</tspan> with tests</text>
+</g>
+<g class="code">
+<path class="line" d="M584 156.2"/>
+<circle class="dot" cx="584" cy="156.2" r="5"/>
+<path class="key" d="M598 156.2H610"/>
+<text x="616" y="160.2"><tspan class="value">696</tspan> without tests</text>
+</g>
+</svg>
